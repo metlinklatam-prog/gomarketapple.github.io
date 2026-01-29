@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Finalizar compra</title>
+
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f2f2f2;
+            margin: 0;
+            padding: 0;
+        }
+
+        .checkout {
+            max-width: 520px;
+            margin: 60px auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 22px;
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 14px;
+            margin-top: 12px;
+            display: block;
+            color: #333;
+        }
+
+        .resumen p {
+            margin: 8px 0;
+            font-size: 15px;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0 18px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+            background: #fafafa;
+        }
+
+        select:focus,
+        input:focus {
+            outline: none;
+            border-color: #000;
+            background: #fff;
+        }
+
+        #colorOtro {
+            display: none;
+        }
+
+        .btn-pago {
+            width: 100%;
+            padding: 15px;
+            background: #000;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-pago:hover {
+            background: #222;
+        }
+
+        .nota {
+            text-align: center;
+            font-size: 12px;
+            color: #777;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<section class="checkout">
+
+    <h1>Finalizar compra</h1>
+
+    <div class="resumen">
+        <p><strong>Producto:</strong> <span id="producto"></span></p>
+        <p><strong>Precio:</strong> $<span id="precio"></span> COP</p>
+
+        <label for="color">Color</label>
+        <select id="color" onchange="mostrarOtroColor()">
+            <option value="Negro">Negro</option>
+            <option value="Blanco">Blanco</option>
+            <option value="Gris">Gris</option>
+            <option value="Azul">Azul</option>
+            <option value="Titanio">Titanio</option>
+            <option value="Otro">Otro</option>
+        </select>
+
+        <input
+            type="text"
+            id="colorOtro"
+            placeholder="Escribe el color"
+        >
+    </div>
+
+    <div class="datos">
+        <label>Nombre completo</label>
+        <input type="text" placeholder="Tu nombre" required>
+
+        <label>Correo electrónico</label>
+        <input type="email" placeholder="correo@email.com" required>
+
+        <label>Teléfono</label>
+        <input type="tel" placeholder="3000000000" required>
+    </div>
+
+    <!-- LINK DE MERCADO PAGO -->
+    <a id="linkPago" href="https://mpago.li/1wbH2y1" target="_blank">
+        <button class="btn-pago">Continuar al pago</button>
+    </a>
+
+    <div class="nota">
+        Serás redirigido a Mercado Pago para completar tu compra
+    </div>
+
+</section>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const producto = params.get("producto");
+const precio = params.get("precio");
+
+document.getElementById("producto").textContent = producto || "";
+document.getElementById("precio").textContent =
+    precio ? Number(precio).toLocaleString("es-CO") : "";
+
+// LINKS DE PAGO POR PRODUCTO
+const linksPago = {
+    "iPhone 17 Pro 512 GB": "https://mpago.li/1wbH2y1",
+    "iPhone 17 512 GB": "https://mpago.li/2Smdg7Y",
+    "iPhone 16 Pro Max 512 GB": "https://mpago.li/2dzUo1m",
+    "iPhone 15 Plus 256 GB": "https://mpago.li/LINK4",
+    "iPhone 15 Pro Max 512 GB": "https://mpago.li/LINK5",
+    "iPad Pro 11 M5 256 GB": "https://mpago.li/LINK6",
+    "iPhone 15 Pro 512 GB": "https://mpago.li/LINK7",
+    "iPhone 14 256 GB": "https://mpago.li/LINK8",
+    "Apple Watch Ultra 3": "https://mpago.li/LINK9",
+    "iPad Mini A17 Pro 128 GB": "https://mpago.li/LINK10",
+    "AirPods Pro 3": "https://mpago.li/LINK11",
+    "Apple Watch Series 11": "https://mpago.li/LINK12",
+    "iPhone 13 Pro Max 256 GB": "https://mpago.li/LINK13",
+    "iPhone 13 256 GB": "https://mpago.li/LINK14",
+    "iPhone 12 Pro 128 GB": "https://mpago.li/LINK15",
+    "iPhone 12 128 GB": "https://mpago.li/LINK16",
+    "Adaptador Apple 20W USB-C": "https://mpago.li/LINK17"
+};
+
+// Asignar link correcto
+const linkFinal = linksPago[producto] || "https://mpago.li/TU_LINK_GENERAL";
+document.getElementById("linkPago").href = linkFinal;
+
+// Color OTRO
+function mostrarOtroColor() {
+    const select = document.getElementById("color");
+    const input = document.getElementById("colorOtro");
+
+    if (select.value === "Otro") {
+        input.style.display = "block";
+        input.required = true;
+    } else {
+        input.style.display = "none";
+        input.required = false;
+        input.value = "";
+    }
+}
+</script>
+
+
+</body>
+</html>
